@@ -166,7 +166,7 @@ h1, h3 {
 }
 
 h1 {
-  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-size: clamp(3rem, 8.5vw, 6.5rem);
   max-width: 14ch;
   margin-bottom: 40px;
 }
@@ -177,60 +177,6 @@ h1 {
   margin: 0;
 }
 
-/* Retrato pequeño junto a la presentación, en los mismos dos tonos de la web */
-/* La foto va detrás del texto: el contenedor es la referencia de posición */
-/* Presentación: titular y texto a la izquierda, tarjeta con la foto a la derecha */
-.presentacion-fila {
-  display: grid;
-  grid-template-columns: 1fr minmax(220px, 340px);
-  gap: 32px;
-  align-items: start;
-}
-
-.presentacion-fila h1 {
-  grid-column: 1;
-  grid-row: 1;
-}
-
-.presentacion-fila .entrada {
-  grid-column: 1;
-  grid-row: 2;
-}
-
-@media (max-width: 640px) {
-  .presentacion-fila {
-    grid-template-columns: 1fr;
-  }
-
-  .presentacion-fila h1,
-  .presentacion-fila .entrada,
-  .tarjeta-foto {
-    grid-column: 1;
-    grid-row: auto;
-  }
-}
-
-.presentacion-fila h1,
-.presentacion-fila .entrada {
-  position: relative;   /* Por delante de la foto */
-  z-index: 1;
-}
-
-/* Tarjeta con la foto: mismo radio que las tarjetas de proyecto */
-.tarjeta-foto {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  margin: 0;
-  border: 0;
-  border-radius: 20px;
-  overflow: hidden;
-}
-
-.tarjeta-foto img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
 
 /* Proyectos: tarjetas en cuadrícula; al pasar el ratón, la tarjeta se invierte */
 .proyectos {
@@ -252,7 +198,7 @@ h1 {
 .tarjeta {
   position: relative;   /* Contenedor del enlace que cubre toda la tarjeta */
   border: 1px solid var(--tinta);
-  border-radius: 20px;
+  border-radius: 0;
   padding: 24px;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
@@ -303,6 +249,21 @@ h1 {
   flex-direction: column;
   gap: 12px;
   margin-top: 24px;
+}
+
+/* Imagen del proyecto: ilustración de dos tonos, con las esquinas redondeadas */
+.proyectos li > .imagen-proyecto {
+  margin-top: 0;
+}
+
+.imagen-proyecto {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  margin-bottom: 24px;
+  border-radius: 0;
 }
 
 .numero {
