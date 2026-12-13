@@ -17,9 +17,6 @@
   --tarjeta-texto: light-dark(#3b0764, #ede9fe);
   --acento: light-dark(#e11d48, #fb7185);
   --enlace: light-dark(#7e22ce, #c084fc);
-  /* Botón de tema cuando está activo (modo oscuro). Claro: 6.3:1 con texto blanco. Oscuro: 6.9:1 con texto oscuro */
-  --boton-activo: light-dark(#be123c, #fb7185);
-  --boton-activo-texto: light-dark(#ffffff, #14121c);
 }
 
 /* Elección manual del usuario con el botón: fuerza el esquema, por encima del sistema */
@@ -76,12 +73,6 @@ header {
 
 #tema:hover {
   background-color: var(--tarjeta-fondo);
-}
-
-/* Estado visible: con el modo oscuro activo, el botón se rellena. Va después de :hover para que prevalezca */
-#tema[aria-pressed="true"] {
-  background-color: var(--boton-activo);
-  color: var(--boton-activo-texto);
 }
 
 #tema:focus-visible {
