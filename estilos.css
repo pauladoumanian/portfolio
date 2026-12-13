@@ -1,145 +1,281 @@
 /*
-  Paleta del tema. light-dark(claro, oscuro) elige un valor u otro según el
-  esquema de color activo, así cada color se define una sola vez.
-  El esquema lo decide la preferencia del sistema, o el atributo data-theme
-  si la persona ha elegido con el botón.
+  Dirección: edición impresa de dos tintas.
+  Solo hay dos colores: papel (fondo) y tinta (texto, líneas y foco).
+  El modo oscuro intercambia los dos, sin añadir ningún color nuevo.
+  Bodoni Moda (títulos, de editorial) y Atkinson Hyperlegible (texto, pensada para la legibilidad).
+  Inspirada en la estructura por capítulos y el índice de revista de khanhnguyen.design; sin sus fotos ni su paleta.
 */
 :root {
-  color-scheme: light dark;
-
-  --fondo: light-dark(#f0e9e9, #14121c);
-  --texto: light-dark(#3f3f46, #e4e4e7);
-  --nombre: light-dark(#4722ce, #a78bfa);
-  --h1: light-dark(#e11d48, #fb7185);
-  --h2: light-dark(#7e22ce, #c084fc);
-  --h3: light-dark(#be123c, #fda4af);
-  --tarjeta-fondo: light-dark(#f5f3ff, #221e33);
-  --tarjeta-texto: light-dark(#3b0764, #ede9fe);
-  --acento: light-dark(#e11d48, #fb7185);
-  --enlace: light-dark(#7e22ce, #c084fc);
-}
-
-/* Elección manual del usuario con el botón: fuerza el esquema, por encima del sistema */
-:root[data-theme="light"] {
+  --papel: #eef1f2;
+  --tinta: #393632;
   color-scheme: light;
 }
 
+/* Modo oscuro: por preferencia del sistema, salvo que la persona elija el modo claro con el botón */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #393632;
+    --tinta: #eef1f2;
+    color-scheme: dark;
+  }
+}
+
+/* Elección manual con el botón: fuerza el esquema, por encima del sistema */
 :root[data-theme="dark"] {
+  --papel: #393632;
+  --tinta: #eef1f2;
   color-scheme: dark;
 }
 
-body {
-  background-color: var(--fondo);
-  color: var(--texto);
-  font-family: 'Poppins', sans-serif;
-  line-height: 1.6;
-  max-width: 720px;      /* Evita líneas demasiado largas en pantallas grandes (mejor accesibilidad) */
-  margin: 0 auto;        /* Centra todo el contenido */
-  padding: 40px 24px;
+:root[data-theme="light"] {
+  --papel: #eef1f2;
+  --tinta: #393632;
+  color-scheme: light;
 }
 
-/* Cabecera: nombre a la izquierda, botón de tema a la derecha */
+body {
+  background-color: var(--papel);
+  color: var(--tinta);
+  font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  font-size: 1.125rem;   /* 18px: texto cómodo de leer */
+  line-height: 1.6;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px 24px 64px;
+}
+
+/* Enlace de salto: oculto hasta que recibe el foco con el teclado */
+.saltar {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  background-color: var(--tinta);
+  color: var(--papel);
+  padding: 8px 12px;
+  font-weight: 700;
+}
+
+.saltar:focus {
+  top: 16px;
+}
+
+/* Cabecera de revista: nombre, índice y botón de tema en una sola línea */
 header {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 40px;
+  gap: 12px 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--tinta);
+  margin-bottom: 56px;
 }
 
-/* Tu nombre en el header */
 .nombre {
-  font-weight: 800;
-  font-size: 18px;
-  color: var(--nombre);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-family: 'Bodoni Moda', serif;
+  font-size: 1.5rem;
+  line-height: 1;
   margin: 0;
 }
 
-/* Botón para cambiar entre modo claro y oscuro */
+.indice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.indice a {
+  text-decoration: none;
+}
+
+.indice a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.indice span {
+  font-size: 0.75rem;
+  vertical-align: super;
+  margin-right: 2px;
+}
+
+/* Botón de tema: texto subrayado, sin caja ni color adicional */
 #tema {
   font: inherit;
-  font-size: 15px;
-  font-weight: 800;
+  font-size: 1rem;
   min-height: 44px;
-  padding: 8px 16px;
-  color: var(--texto);
-  background-color: transparent;
-  border: 2px solid var(--acento);
-  border-radius: 8px;
+  padding: 0 4px;
+  color: var(--tinta);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
   cursor: pointer;
 }
 
 #tema:hover {
-  background-color: var(--tarjeta-fondo);
+  text-decoration-thickness: 3px;
 }
 
-#tema:focus-visible {
-  outline: 3px solid var(--enlace);
-  outline-offset: 3px;
-}
-
-/* Enlaces */
+/* Enlaces: subrayados, con el mismo color que el texto */
 a {
-  color: var(--enlace);
+  color: var(--tinta);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
 }
 
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+#tema:focus-visible,
 a:focus-visible {
-  outline: 3px solid var(--enlace);
-  outline-offset: 3px;
+  outline: 3px solid var(--tinta);
+  outline-offset: 4px;
 }
 
-/* Estilo base para todos los títulos */
-h1, h2, h3 {
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  margin-bottom: 12px;
+/* Secciones: cada una empieza con una línea fina */
+.capitulo {
+  margin-top: 96px;
+  padding-top: 12px;
+  border-top: 1px solid var(--tinta);
+}
+
+/* Títulos de sección solo para lectores de pantalla: visibles en el código, ocultos a la vista */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+h1, h3 {
+  font-family: 'Bodoni Moda', serif;
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 1.02;
+  margin: 0;
 }
 
 h1 {
-  font-size: 42px;
-  color: var(--h1);
+  font-size: clamp(3rem, 9vw, 6.5rem);
+  max-width: 14ch;
+  margin-bottom: 40px;
 }
 
-h2 {
-  font-size: 30px;
-  color: var(--h2);
-  margin-top: 48px;
+.entrada {
+  font-size: 1.375rem;
+  max-width: 34ch;
+  margin: 0;
 }
 
-h3 {
-  font-size: 22px;
-  color: var(--h3); /* Con la paleta oscura se mantiene contraste AA sobre el fondo de la tarjeta */
-  margin-top: 0;
-}
-
-/* Lista de proyectos en tarjetas */
+/* Proyectos: tarjetas en cuadrícula; al pasar el ratón, la tarjeta se invierte */
 .proyectos {
   list-style: none;
   padding: 0;
+  margin: 0;
   display: grid;
-  gap: 20px;
+  grid-template-columns: 1fr;
+  gap: 16px;
 }
 
-.proyectos li {
-  background-color: var(--tarjeta-fondo);
-  color: var(--tarjeta-texto);
-  border-left: 4px solid var(--acento);
-  padding: 20px 24px;
-  border-radius: 10px;
+/* Escritorio: tres tarjetas por fila */
+@media (min-width: 720px) {
+  .proyectos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.tarjeta {
+  position: relative;   /* Contenedor del enlace que cubre toda la tarjeta */
+  border: 1px solid var(--tinta);
+  padding: 24px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Quien tiene activada la reducción de movimiento ve el cambio al instante */
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta {
+    transition: none;
+  }
+}
+
+/* Enlace con el nombre del proyecto: cubre la tarjeta entera y hereda sus colores */
+.tarjeta-enlace {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tarjeta-enlace::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.tarjeta:hover,
+.tarjeta:has(.tarjeta-enlace:focus-visible) {
+  background-color: var(--tinta);
+  color: var(--papel);
+}
+
+.tarjeta:hover .tarjeta-enlace {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* Foco por teclado: el contorno va en la tarjeta entera, no en el texto */
+.tarjeta-enlace:focus-visible {
+  outline: none;
+}
+
+.tarjeta:has(.tarjeta-enlace:focus-visible) {
+  outline: 3px solid var(--tinta);
+  outline-offset: 4px;
+}
+
+.proyectos li > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.numero {
+  display: block;
+  font-family: 'Bodoni Moda', serif;
+  font-style: italic;
+  letter-spacing: -0.03em;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.proyectos h3 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  margin: 0;
 }
 
 .proyectos p {
-  margin-bottom: 0;
+  margin: 0;
 }
 
-/* Clase extra por si la usas más adelante */
-.texto-destacado {
-  background-color: var(--tarjeta-fondo);
-  color: var(--tarjeta-texto);
-  border-left: 4px solid var(--acento);
-  padding: 16px 20px;
-  border-radius: 8px;
+/* Contacto: el correo como protagonista del último capítulo */
+#contacto .entrada {
+  font-family: 'Bodoni Moda', serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  max-width: none;
+}
+
+#contacto a {
+  text-underline-offset: 8px;
 }
