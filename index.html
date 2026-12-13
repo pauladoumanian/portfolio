@@ -13,7 +13,7 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bodoni+Moda:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="estilos.css">
 </head>
 
@@ -21,26 +21,71 @@
   <a class="saltar" href="#principal">Saltar al contenido</a>
   <header>
     <p class="nombre">Paula Doumanian</p>
+    <nav aria-label="Secciones">
+      <ul class="indice">
+        <li><a href="#presentacion">Sobre mí</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
     <button id="tema" type="button">Modo oscuro</button>
   </header>
   <main id="principal">
-    <h1>Diseño productos digitales que puede usar todo el mundo</h1>
-    <p>Soy diseñadora de producto en Barcelona y me especializo en accesibilidad.</p>
-    <h2>Proyectos</h2>
-    <ul class="proyectos">
-      <li>
-        <h3>Citas de una clínica</h3>
-        <p>Rediseño del flujo para pedir cita, pensado para personas mayores.</p>
-      </li>
-      <li>
-        <h3>App de un banco</h3>
-        <p>Sistema de diseño accesible para la app móvil de un banco.</p>
-      </li>
-    </ul>
+    <section id="presentacion" class="capitulo">
+      <h1>Diseño productos digitales que puede usar todo el mundo</h1>
+      <p class="entrada">Soy diseñadora de producto en Barcelona y me especializo en accesibilidad.</p>
+    </section>
+    <section id="proyectos" class="capitulo">
+      <h2 class="sr-only">Proyectos</h2>
+      <ul class="proyectos">
+        <li class="tarjeta">
+          <span class="numero" aria-hidden="true">01</span>
+          <div>
+            <h3><a class="tarjeta-enlace" href="#proyecto-01" aria-describedby="desc-01">Dashboard para un SaaS de crowdfunding</a></h3>
+            <p id="desc-01">Panel para seguir campañas, aportaciones y métricas de una plataforma de crowdfunding.</p>
+          </div>
+        </li>
+        <li class="tarjeta">
+          <span class="numero" aria-hidden="true">02</span>
+          <div>
+            <h3><a class="tarjeta-enlace" href="#proyecto-02" aria-describedby="desc-02">Sitio de giving para una ONG</a></h3>
+            <p id="desc-02">Web de donaciones con un flujo claro, pensado para que cualquiera pueda donar sin fricción.</p>
+          </div>
+        </li>
+        <li class="tarjeta">
+          <span class="numero" aria-hidden="true">03</span>
+          <div>
+            <h3><a class="tarjeta-enlace" href="#proyecto-03" aria-describedby="desc-03">App de reservas para un museo</a></h3>
+            <p id="desc-03">Reservas de visitas guiadas con opciones de accesibilidad para todo tipo de visitantes.</p>
+          </div>
+        </li>
+        <li class="tarjeta">
+          <span class="numero" aria-hidden="true">04</span>
+          <div>
+            <h3><a class="tarjeta-enlace" href="#proyecto-04" aria-describedby="desc-04">Gestor de citas para una consulta veterinaria</a></h3>
+            <p id="desc-04">Agenda online para dueños de mascotas, con recordatorios por SMS y menos llamadas al mostrador.</p>
+          </div>
+        </li>
+        <li class="tarjeta">
+          <span class="numero" aria-hidden="true">05</span>
+          <div>
+            <h3><a class="tarjeta-enlace" href="#proyecto-05" aria-describedby="desc-05">Plataforma de cursos para una escuela de idiomas</a></h3>
+            <p id="desc-05">Espacio de aprendizaje con lecciones cortas, seguimiento del progreso y subtítulos en todas las clases.</p>
+          </div>
+        </li>
+        <li class="tarjeta">
+          <span class="numero" aria-hidden="true">06</span>
+          <div>
+            <h3><a class="tarjeta-enlace" href="#proyecto-06" aria-describedby="desc-06">App de movilidad para una ciudad</a></h3>
+            <p id="desc-06">Planificador de rutas a pie, en bici y en transporte público, con alternativas para quien necesita más tiempo.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
   </main>
-  <footer id="contacto">
-    <h2>Contacto</h2>
-    <p>Escríbeme a <a href="mailto:">mimail@gmail.com</a></p>
+  <footer id="contacto" class="capitulo">
+    <h2 class="sr-only">Contacto</h2>
+    <p class="entrada"><a href="mailto:paula@muyhecho.com">Escríbeme</a></p>
   </footer>
   <script>
     (function () {
