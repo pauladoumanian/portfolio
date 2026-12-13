@@ -1,9 +1,39 @@
-/* Fondo claro limpio con la fuente Outfit aplicada */
-@import url('https://googleapis.com');
+/*
+  Paleta del tema. light-dark(claro, oscuro) elige un valor u otro según el
+  esquema de color activo, así cada color se define una sola vez.
+  El esquema lo decide la preferencia del sistema, o el atributo data-theme
+  si la persona ha elegido con el botón.
+*/
+:root {
+  color-scheme: light dark;
+
+  --fondo: light-dark(#f0e9e9, #14121c);
+  --texto: light-dark(#3f3f46, #e4e4e7);
+  --nombre: light-dark(#4722ce, #a78bfa);
+  --h1: light-dark(#e11d48, #fb7185);
+  --h2: light-dark(#7e22ce, #c084fc);
+  --h3: light-dark(#be123c, #fda4af);
+  --tarjeta-fondo: light-dark(#f5f3ff, #221e33);
+  --tarjeta-texto: light-dark(#3b0764, #ede9fe);
+  --acento: light-dark(#e11d48, #fb7185);
+  --enlace: light-dark(#7e22ce, #c084fc);
+  /* Botón de tema cuando está activo (modo oscuro). Claro: 6.3:1 con texto blanco. Oscuro: 6.9:1 con texto oscuro */
+  --boton-activo: light-dark(#be123c, #fb7185);
+  --boton-activo-texto: light-dark(#ffffff, #14121c);
+}
+
+/* Elección manual del usuario con el botón: fuerza el esquema, por encima del sistema */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
 
 body {
-  background-color: #f0e9e9;
-  color: #3f3f46;
+  background-color: var(--fondo);
+  color: var(--texto);
   font-family: 'Poppins', sans-serif;
   line-height: 1.6;
   max-width: 720px;      /* Evita líneas demasiado largas en pantallas grandes (mejor accesibilidad) */
@@ -11,14 +41,62 @@ body {
   padding: 40px 24px;
 }
 
+/* Cabecera: nombre a la izquierda, botón de tema a la derecha */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
 /* Tu nombre en el header */
 .nombre {
   font-weight: 800;
   font-size: 18px;
-  color: #4722ce;
+  color: var(--nombre);
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  margin-bottom: 40px;
+  margin: 0;
+}
+
+/* Botón para cambiar entre modo claro y oscuro */
+#tema {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  min-height: 44px;
+  padding: 8px 16px;
+  color: var(--texto);
+  background-color: transparent;
+  border: 2px solid var(--acento);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#tema:hover {
+  background-color: var(--tarjeta-fondo);
+}
+
+/* Estado visible: con el modo oscuro activo, el botón se rellena. Va después de :hover para que prevalezca */
+#tema[aria-pressed="true"] {
+  background-color: var(--boton-activo);
+  color: var(--boton-activo-texto);
+}
+
+#tema:focus-visible {
+  outline: 3px solid var(--enlace);
+  outline-offset: 3px;
+}
+
+/* Enlaces */
+a {
+  color: var(--enlace);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--enlace);
+  outline-offset: 3px;
 }
 
 /* Estilo base para todos los títulos */
@@ -31,18 +109,18 @@ h1, h2, h3 {
 
 h1 {
   font-size: 42px;
-  color: #e11d48;
+  color: var(--h1);
 }
 
 h2 {
   font-size: 30px;
-  color: #7e22ce;
+  color: var(--h2);
   margin-top: 48px;
 }
 
 h3 {
   font-size: 22px;
-  color: #be123c; /* Rosa frambuesa con mayor contraste sobre fondo lila para accesibilidad AAA */
+  color: var(--h3); /* Con la paleta oscura se mantiene contraste AA sobre el fondo de la tarjeta */
   margin-top: 0;
 }
 
@@ -55,9 +133,9 @@ h3 {
 }
 
 .proyectos li {
-  background-color: #f5f3ff;
-  color: #3b0764;
-  border-left: 4px solid #e11d48;
+  background-color: var(--tarjeta-fondo);
+  color: var(--tarjeta-texto);
+  border-left: 4px solid var(--acento);
   padding: 20px 24px;
   border-radius: 10px;
 }
@@ -68,9 +146,9 @@ h3 {
 
 /* Clase extra por si la usas más adelante */
 .texto-destacado {
-  background-color: #f5f3ff;
-  color: #3b0764;
-  border-left: 4px solid #e11d48;
+  background-color: var(--tarjeta-fondo);
+  color: var(--tarjeta-texto);
+  border-left: 4px solid var(--acento);
   padding: 16px 20px;
   border-radius: 8px;
 }

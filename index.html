@@ -4,9 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Paula Doumanian</title>
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
+    <script>
+      /* Aplica el tema guardado antes de pintar la página, para evitar un destello */
+      try {
+        var temaGuardado = localStorage.getItem('tema');
+        if (temaGuardado) document.documentElement.setAttribute('data-theme', temaGuardado);
+      } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="estilos.css">
 </head>
 
@@ -14,10 +21,11 @@
   <a class="saltar" href="#principal">Saltar al contenido</a>
   <header>
     <p class="nombre">Paula Doumanian</p>
+    <button id="tema" type="button" aria-pressed="false">Modo oscuro</button>
   </header>
   <main id="principal">
     <h1>Diseño productos digitales que puede usar todo el mundo</h1>
-    <p>Soy diseñadora de producto en Valencia y me especializo en accesibilidad.</p>
+    <p>Soy diseñadora de producto en Barcelona y me especializo en accesibilidad.</p>
     <h2>Proyectos</h2>
     <ul class="proyectos">
       <li>
@@ -34,5 +42,37 @@
     <h2>Contacto</h2>
     <p>Escríbeme a <a href="mailto:">mimail@gmail.com</a></p>
   </footer>
+  <script>
+    (function () {
+      var boton = document.getElementById('tema');
+      var raiz = document.documentElement;
+
+      /* Tema que se ve ahora mismo: el elegido, o el del sistema si no hay elección */
+      var sistema = window.matchMedia('(prefers-color-scheme: dark)');
+
+      function temaActual() {
+        var elegido = raiz.getAttribute('data-theme');
+        if (elegido) return elegido;
+        return sistema.matches ? 'dark' : 'light';
+      }
+
+      /* Refleja el tema que se ve ahora mismo en el estado del botón */
+      function actualizarBoton() {
+        boton.setAttribute('aria-pressed', temaActual() === 'dark' ? 'true' : 'false');
+      }
+
+      boton.addEventListener('click', function () {
+        var nuevo = temaActual() === 'dark' ? 'light' : 'dark';
+        raiz.setAttribute('data-theme', nuevo);
+        try { localStorage.setItem('tema', nuevo); } catch (e) {}
+        actualizarBoton();
+      });
+
+      /* Si cambia el modo del sistema con la página abierta, el botón se actualiza */
+      sistema.addEventListener('change', actualizarBoton);
+
+      actualizarBoton();
+    })();
+  </script>
 </body>
 </html>
