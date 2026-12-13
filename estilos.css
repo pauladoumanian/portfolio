@@ -166,7 +166,7 @@ h1, h3 {
 }
 
 h1 {
-  font-size: clamp(3rem, 9vw, 6.5rem);
+  font-size: clamp(2.5rem, 7vw, 5rem);
   max-width: 14ch;
   margin-bottom: 40px;
 }
@@ -175,6 +175,61 @@ h1 {
   font-size: 1.375rem;
   max-width: 34ch;
   margin: 0;
+}
+
+/* Retrato pequeño junto a la presentación, en los mismos dos tonos de la web */
+/* La foto va detrás del texto: el contenedor es la referencia de posición */
+/* Presentación: titular y texto a la izquierda, tarjeta con la foto a la derecha */
+.presentacion-fila {
+  display: grid;
+  grid-template-columns: 1fr minmax(220px, 340px);
+  gap: 32px;
+  align-items: start;
+}
+
+.presentacion-fila h1 {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.presentacion-fila .entrada {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+@media (max-width: 640px) {
+  .presentacion-fila {
+    grid-template-columns: 1fr;
+  }
+
+  .presentacion-fila h1,
+  .presentacion-fila .entrada,
+  .tarjeta-foto {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+.presentacion-fila h1,
+.presentacion-fila .entrada {
+  position: relative;   /* Por delante de la foto */
+  z-index: 1;
+}
+
+/* Tarjeta con la foto: mismo radio que las tarjetas de proyecto */
+.tarjeta-foto {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  margin: 0;
+  border: 0;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.tarjeta-foto img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* Proyectos: tarjetas en cuadrícula; al pasar el ratón, la tarjeta se invierte */
@@ -197,6 +252,7 @@ h1 {
 .tarjeta {
   position: relative;   /* Contenedor del enlace que cubre toda la tarjeta */
   border: 1px solid var(--tinta);
+  border-radius: 20px;
   padding: 24px;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
@@ -279,3 +335,63 @@ h1 {
 #contacto a {
   text-underline-offset: 8px;
 }
+
+/* Pie de contacto: texto a la izquierda y retrato pequeño a la derecha */
+#contacto {
+  text-align: left;
+}
+
+.contacto-fila {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 48px 0 16px;
+}
+
+.contacto-bloque {
+  flex: 1 1 320px;
+}
+
+.contacto-fila .entrada,
+.contacto-fila .contacto-texto,
+.contacto-fila .boton {
+  position: relative;
+  z-index: 1;
+}
+
+.contacto-texto {
+  max-width: 36ch;
+  margin: 24px 0;
+}
+
+/* Botón de contacto: contorno de tinta, se invierte al pasar el ratón o enfocarlo */
+.boton {
+  display: inline-block;
+  padding: 14px 24px;
+  font-weight: 700;
+  color: var(--tinta);
+  border: 2px solid var(--tinta);
+  text-decoration: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.boton:hover {
+  background-color: var(--tinta);
+  color: var(--papel);
+}
+
+.boton:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boton {
+    transition: none;
+  }
+}
+
+/* Retrato pequeño a la derecha, sin superponerse al texto */
